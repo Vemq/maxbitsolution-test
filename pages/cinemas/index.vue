@@ -4,15 +4,7 @@
 
   const cinemaApi = useCinemaApi()
 
-  const { data: cinemas } = await useAsyncData(
-    'cinemas',
-    () => {
-      console.log('Запрос к API /cinemas...')
-
-      return cinemaApi.getCinemas()
-    },
-    { default: () => [] }
-  )
+  const { data: cinemas } = await useAsyncData('cinemas', () => cinemaApi.getCinemas(), { default: () => [] })
 
   const UButton = resolveComponent('UButton')
 
