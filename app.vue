@@ -1,23 +1,24 @@
 <script setup lang="ts">
-import type { TabsItem } from '@nuxt/ui'
-const route = useRoute()
-const router = useRouter()
+  import type { TabsItem } from '@nuxt/ui'
 
-const tabs = ref<TabsItem[]>([
-  { label: 'Фильмы / Главная', value: 'movies' },
-  { label: 'Кинотеатры', value: 'theatres' },
-  { label: 'Мои билеты', value: 'tickets' },
-  { label: 'Вход', value: 'login' },
-])
+  const route = useRoute()
+  const router = useRouter()
 
-const activeTab = computed({
-  get() {
-    return (route.path as string) || 'movies'
-  },
-  set(tab) {
-    router.push({ path: tab })
-  },
-})
+  const tabs = ref<TabsItem[]>([
+    { label: 'Фильмы / Главная', value: 'movies' },
+    { label: 'Кинотеатры', value: 'cinemas' },
+    { label: 'Мои билеты', value: 'tickets' },
+    { label: 'Вход', value: 'login' },
+  ])
+
+  const activeTab = computed({
+    get() {
+      return (route.path as string) || 'movies'
+    },
+    set(tab) {
+      router.push({ path: tab })
+    },
+  })
 </script>
 
 <template>
@@ -43,8 +44,8 @@ const activeTab = computed({
 </template>
 
 <style scoped>
-.app {
-  max-width: 1024px;
-  height: 768px;
-}
+  .app {
+    max-width: 1024px;
+    height: 768px;
+  }
 </style>
