@@ -32,11 +32,10 @@ interface Session {
 }
 
 export const useCinemaApi = () => {
-  const config = useRuntimeConfig()
   const token = useCookie<string | null>('cinema-auth-token')
 
   const api = $fetch.create({
-    baseURL: config.public.apiBase,
+    baseURL: '/api',
     headers: token.value ? { Authorization: `Bearer ${token.value}` } : {},
   })
 

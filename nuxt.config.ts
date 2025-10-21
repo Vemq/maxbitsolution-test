@@ -14,4 +14,10 @@ export default defineNuxtConfig({
       apiBase: 'http://localhost:3022',
     },
   },
+  devServer: {
+    port: 3000,
+  },
+  routeRules: {
+    '/api/**': { proxy: 'http://localhost:3022/**' },
+  },
 })
