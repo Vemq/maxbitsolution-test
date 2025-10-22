@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { Cinema, Movie, Session } from '@/types/types'
+  import type { Movie } from '@/types/types'
 
   const config = useRuntimeConfig()
   const route = useRoute()
@@ -7,38 +7,14 @@
 
   const movieId = Number(route.params.id)
 
-  const { data: sessions } = useAsyncData(`movie-sessions-${movieId}`, () => cinemaApi.getSessionsByMovie(movieId), {
-    default: () => [],
-  })
+  const { data: movieSessions } = useAsyncData(
+    `movie-sessions-${movieId}`,
+    () => cinemaApi.getSessionsByMovie(movieId),
+    { default: () => [] }
+  )
 
   const movies = useState<Movie[]>('movies')
-  const cinemas = useState<Cinema[]>('cinemas')
-
   const movie = computed(() => movies.value.find((movie) => movie.id === movieId))
-
-  const groupedSessions = computed(() =>
-    sessions.value.reduce<Record<string, Record<number, Session[]>>>((acc, session) => {
-      const startTimeDay = session.startTime.split('T')[0]
-
-      if (!acc[startTimeDay]) {
-        acc[startTimeDay] = {}
-      }
-
-      if (!acc[startTimeDay][session.cinemaId]) {
-        acc[startTimeDay][session.cinemaId] = []
-      }
-
-      acc[startTimeDay][session.cinemaId].push(session)
-
-      return acc
-    }, {})
-  )
-
-  const sessionStartDays = computed(() => Object.keys(groupedSessions.value))
-
-  const cinemaNameById = computed(() =>
-    cinemas.value.reduce<Record<string, string>>((acc, cinema) => ((acc[cinema.id] = cinema.name), acc), {})
-  )
 </script>
 
 <template>
@@ -55,26 +31,6 @@
       </div>
     </div>
 
-    <div v-for="sessionStartDay in sessionStartDays" :key="sessionStartDay">
-      <span class="text-sm text-muted ml-2">
-        {{ `${sessionStartDay.slice(8, 10)}.${sessionStartDay.slice(5, 7)}` }}
-      </span>
-
-      <USeparator class="my-2" />
-
-      <div v-for="(cinemaSessions, cinemaId) in groupedSessions[sessionStartDay]" :key="cinemaId">
-        <div class="flex mb-5">
-          <div class="flex w-1/2">{{ cinemaNameById[cinemaId] }}</div>
-          <div class="flex w-1/2 flex-wrap gap-2">
-            <UButton
-              v-for="session in cinemaSessions"
-              :key="session.id"
-              :label="session.startTime.slice(11, 16)"
-              variant="outline"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    <SessionsList :sessions="movieSessions" mode="movie" />
   </div>
 </template>

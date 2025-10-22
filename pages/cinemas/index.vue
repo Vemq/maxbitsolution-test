@@ -12,22 +12,24 @@
       accessorKey: 'name',
       header: 'Кинотеатр',
       meta: {
-        class: {
-          td: 'text-inherit',
-        },
+        class: { td: 'text-inherit' },
       },
     },
     {
       accessorKey: 'address',
       header: 'Адрес',
+      meta: {
+        class: { td: 'whitespace-pre-line' },
+      },
     },
     {
       id: 'sessionActions',
       header: '',
-      cell: () =>
+      cell: ({ row }) =>
         h(UButton, {
           label: 'Посмотреть сеансы',
           variant: 'outline',
+          onClick: () => navigateTo(`/cinemas/${row.original.id}`),
         }),
     },
   ]
@@ -37,7 +39,7 @@
   <div>
     <UTable
       v-if="cinemas"
-      class="max-h-150"
+      class="flex-1 max-h-150"
       :columns="columns"
       :data="cinemas"
       :ui="{ root: 'min-w-full', th: 'text-muted', td: 'text-base' }"
