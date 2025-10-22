@@ -14,8 +14,8 @@
   const { data: moviesData } = await useAsyncData('movies', () => cinemaApi.getMovies(), { default: () => [] })
   const { data: cinemasData } = await useAsyncData('cinemas', () => cinemaApi.getCinemas(), { default: () => [] })
 
-  const movies = useState('movies', () => moviesData)
-  const cinemas = useState('cinemas', () => cinemasData)
+  const movies = useState('movies', () => moviesData.value)
+  const cinemas = useState('cinemas', () => cinemasData.value)
 
   movies.value = moviesData.value
   cinemas.value = cinemasData.value
@@ -47,7 +47,7 @@
         />
       </div>
 
-      <div class="max-h-160 overflow-y-auto"><NuxtPage /></div>
+      <div class="w-full max-h-160 overflow-y-auto"><NuxtPage /></div>
     </div>
   </UCard>
 </template>
