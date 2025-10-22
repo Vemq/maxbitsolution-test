@@ -1,14 +1,13 @@
 <script setup lang="ts">
   import { h, resolveComponent } from 'vue'
+
   import type { TableColumn } from '@nuxt/ui'
-
-  const cinemaApi = useCinemaApi()
-
-  const { data: cinemas } = await useAsyncData('cinemas', () => cinemaApi.getCinemas(), { default: () => [] })
+  import type { Cinema } from '@/types/types'
 
   const UButton = resolveComponent('UButton')
+  const cinemas = useState<Cinema[]>('cinemas')
 
-  const columns: TableColumn<(typeof cinemas.value)[number]>[] = [
+  const columns: TableColumn<Cinema>[] = [
     {
       accessorKey: 'name',
       header: 'Кинотеатр',

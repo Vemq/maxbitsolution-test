@@ -1,15 +1,15 @@
 <script setup lang="ts">
   import { h, resolveComponent } from 'vue'
+
   import type { TableColumn } from '@nuxt/ui'
+  import type { Movie } from '@/types/types'
 
   const config = useRuntimeConfig()
-  const cinemaApi = useCinemaApi()
-
-  const { data: movies } = await useAsyncData('movies', () => cinemaApi.getMovies(), { default: () => [] })
-
   const UButton = resolveComponent('UButton')
 
-  const columns: TableColumn<(typeof movies.value)[number]>[] = [
+  const movies = useState<Movie[]>('movies')
+
+  const columns: TableColumn<Movie>[] = [
     {
       id: 'posterImage',
       header: '',
@@ -54,10 +54,11 @@
     {
       id: 'sessionActions',
       header: '',
-      cell: () =>
+      cell: ({ row }) =>
         h(UButton, {
           label: 'Посмотреть сеансы',
           variant: 'outline',
+          onClick: () => navigateTo(`/movies/${row.original.id}`),
         }),
     },
   ]
