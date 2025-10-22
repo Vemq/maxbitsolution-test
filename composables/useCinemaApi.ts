@@ -1,35 +1,4 @@
-interface LoginRequest {
-  email: string
-  password: string
-}
-
-interface LoginResponse {
-  token: string
-}
-
-interface Movie {
-  id: number
-  year: number
-  title: string
-  rating: number
-  posterImage: string
-  lengthMinutes: number
-  description: string
-}
-
-interface Cinema {
-  id: number
-  name: string
-  address: string
-}
-
-interface Session {
-  id: number
-  movieId: number
-  cinemaId: number
-  startTime: string
-  price: number
-}
+import type { Cinema, LoginResponse, LoginRequest, Movie, Session } from '@/types/types'
 
 export const useCinemaApi = () => {
   const token = useCookie<string | null>('cinema-auth-token')
@@ -48,5 +17,8 @@ export const useCinemaApi = () => {
     getMovies: () => api<Movie[]>('/movies'),
     getCinemas: () => api<Cinema[]>('/cinemas'),
     getSessions: () => api<Session[]>('/sessions'),
+
+    getSessionsByMovie: (movieId: number) => api<Session[]>(`/movies/${movieId}/sessions`),
+    getSessionsByCinema: (cinemaId: number) => api<Session[]>(`/cinemas/${cinemaId}/sessions`),
   }
 }
