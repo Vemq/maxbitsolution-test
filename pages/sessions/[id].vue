@@ -38,7 +38,8 @@
     return Array.from({ length: seatsPerRow }, (_, i) => {
       const isBooked = bookedSeats.value.has(`${row}-${i + 1}`)
       return {
-        value: `${row}-${i}`,
+        value: `${row}-${i + 1}`,
+        seat: i + 1,
         disabled: isBooked,
         ...(isBooked && { class: 'bg-error rounded-md' }),
       }
@@ -47,7 +48,7 @@
 </script>
 
 <template>
-  <div v-if="session" class="flex flex-col gap-4">
+  <div v-if="session" class="flex flex-col gap-4 pb-2">
     <h1 class="text-center text-2xl">Выбрать места</h1>
 
     <div class="text-sm">
@@ -56,21 +57,25 @@
       <p><span class="text-muted">Время:</span> {{ getFormattedDate(session.startTime) }}</p>
     </div>
 
-    <div class="flex ml-18 gap-[47px]">
-      <span v-for="seat in session.seats.seatsPerRow" :key="seat" class=""> {{ seat }} </span>
-    </div>
-
-    <div v-for="row in session.seats.rows" :key="row" class="flex items-center gap-4">
-      <span>ряд {{ row }}</span>
-      <UCheckboxGroup
-        v-model="selectedSeats"
-        class="gap-10"
-        :items="createSeatRows(row, session.seats.seatsPerRow)"
-        :ui="{ base: 'w-10 h-10', container: 'w-10 h-10', item: 'mx-1' }"
-        color="secondary"
-        icon="-"
-        orientation="horizontal"
-      />
+    <div class="flex flex-col gap-4 pt-6">
+      <div v-for="row in session.seats.rows" :key="row" class="flex items-center gap-4">
+        <span class="text-nowrap">ряд {{ row }}</span>
+        <UCheckboxGroup
+          v-model="selectedSeats"
+          class="gap-10"
+          :items="createSeatRows(row, session.seats.seatsPerRow)"
+          :ui="{ base: 'w-10 h-10', container: 'w-10 h-10', item: 'mx-1' }"
+          color="secondary"
+          icon="-"
+          orientation="horizontal"
+        >
+          <template #label="{ item }">
+            <label v-if="row === 1" class="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 pr-2">
+              {{ item.seat }}
+            </label>
+          </template>
+        </UCheckboxGroup>
+      </div>
     </div>
 
     <div class="place-self-center"><UButton label="Забронировать" variant="outline" /></div>
