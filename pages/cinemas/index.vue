@@ -4,6 +4,8 @@
   import type { TableColumn } from '@nuxt/ui'
   import type { Cinema } from '@/types/types'
 
+  definePageMeta({ title: 'Кинотеатры' })
+
   const UButton = resolveComponent('UButton')
   const cinemas = useState<Cinema[]>('cinemas')
 

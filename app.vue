@@ -21,16 +21,14 @@
   cinemas.value = cinemasData.value
 
   const activeMenuItem = computed({
-    get: () => (route.path as string) || 'movies',
+    get: () => route.path,
     set: (activeMenuItem) => navigateTo({ path: activeMenuItem }),
   })
-
-  const title = computed(() => menuItems.find((item) => item.value === activeMenuItem.value)?.label)
 </script>
 
 <template>
   <div class="mx-auto w-256 h-192 mt-12">
-    <div class="text-2xl mb-4">{{ title }}</div>
+    <div class="text-2xl mb-4">{{ route.meta.title }}</div>
     <UCard class="p-6 h-full" variant="subtle">
       <div class="flex">
         <div class="w-50">

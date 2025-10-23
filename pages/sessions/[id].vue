@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import type { Cinema, Movie } from '@/types/types'
 
+  definePageMeta({ title: 'Сеанс' })
+
   const route = useRoute()
   const cinemaApi = useCinemaApi()
 

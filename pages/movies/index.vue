@@ -4,6 +4,8 @@
   import type { TableColumn } from '@nuxt/ui'
   import type { Movie } from '@/types/types'
 
+  definePageMeta({ title: 'Фтльмы' })
+
   const config = useRuntimeConfig()
   const UButton = resolveComponent('UButton')
 
