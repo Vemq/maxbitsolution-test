@@ -59,12 +59,12 @@
 
     <div class="flex flex-col gap-4 pt-6">
       <div v-for="row in session.seats.rows" :key="row" class="flex items-center gap-4">
-        <span class="text-nowrap">ряд {{ row }}</span>
+        <span class="text-nowrap w-10">ряд {{ row }}</span>
         <UCheckboxGroup
           v-model="selectedSeats"
-          class="gap-10"
+          class="gap-8"
           :items="createSeatRows(row, session.seats.seatsPerRow)"
-          :ui="{ base: 'w-10 h-10', container: 'w-10 h-10', item: 'mx-1' }"
+          :ui="{ base: 'w-8 h-8', container: 'w-8 h-8', item: 'mx-1' }"
           color="secondary"
           icon="-"
           orientation="horizontal"
