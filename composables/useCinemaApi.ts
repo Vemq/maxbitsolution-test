@@ -1,4 +1,4 @@
-import type { Cinema, LoginResponse, LoginRequest, Movie, Session } from '@/types/types'
+import type { Cinema, LoginResponse, LoginRequest, Movie, MovieSession, MovieSessionDetails } from '@/types/types'
 
 export const useCinemaApi = () => {
   const token = useCookie<string | null>('cinema-auth-token')
@@ -16,9 +16,9 @@ export const useCinemaApi = () => {
 
     getMovies: () => api<Movie[]>('/movies'),
     getCinemas: () => api<Cinema[]>('/cinemas'),
-    getSessions: () => api<Session[]>('/sessions'),
 
-    getSessionsByMovie: (movieId: number) => api<Session[]>(`/movies/${movieId}/sessions`),
-    getSessionsByCinema: (cinemaId: number) => api<Session[]>(`/cinemas/${cinemaId}/sessions`),
+    getSessionsByMovie: (movieId: number) => api<MovieSession[]>(`/movies/${movieId}/sessions`),
+    getSessionsByCinema: (cinemaId: number) => api<MovieSession[]>(`/cinemas/${cinemaId}/sessions`),
+    getSessionById: (movieSessionId: number) => api<MovieSessionDetails>(`/movieSessions/${movieSessionId}`),
   }
 }

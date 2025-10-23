@@ -1,16 +1,16 @@
 <script setup lang="ts">
-  import type { Cinema, Movie, Session } from '@/types/types'
+  import type { Cinema, Movie, MovieSession } from '@/types/types'
 
   const props = defineProps<{
     mode: 'movie' | 'cinema'
-    sessions: Session[]
+    sessions: MovieSession[]
   }>()
 
   const movies = useState<Movie[]>('movies')
   const cinemas = useState<Cinema[]>('cinemas')
 
   const groupedSessions = computed(() =>
-    props.sessions.reduce<Record<string, Record<number, Session[]>>>((acc, session) => {
+    props.sessions.reduce<Record<string, Record<number, MovieSession[]>>>((acc, session) => {
       const startTimeDay = session.startTime.split('T')[0]
 
       const groupPropertyKey = props.mode === 'movie' ? 'cinemaId' : 'movieId'
@@ -63,6 +63,7 @@
               :key="session.id"
               :label="session.startTime.slice(11, 16)"
               variant="outline"
+              @click="navigateTo(`/sessions/${session.id}`)"
             />
           </div>
         </div>

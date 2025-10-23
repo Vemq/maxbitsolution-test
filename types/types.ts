@@ -23,10 +23,24 @@ export interface Cinema {
   address: string
 }
 
-export interface Session {
+export interface MovieSession {
   id: number
   movieId: number
   cinemaId: number
   startTime: string
-  price: number
+}
+
+export interface MovieSessionDetails {
+  id: number
+  movieId: number
+  cinemaId: number
+  startTime: string
+  seats: {
+    rows: number
+    seatsPerRow: number
+  }
+  bookedSeats: {
+    rowNumber: number
+    seatNumber: number
+  }[]
 }
