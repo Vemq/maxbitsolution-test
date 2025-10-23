@@ -29,25 +29,24 @@
 </script>
 
 <template>
-  <UCard class="app w-256 h-192 p-10 mx-auto mt-10" variant="subtle">
-    <template #header
-      ><h1 class="text-2xl">{{ title }}</h1>
-    </template>
+  <div class="mx-auto w-256 h-192 mt-12">
+    <div class="text-2xl mb-4">{{ title }}</div>
+    <UCard class="p-6 h-full" variant="subtle">
+      <div class="flex">
+        <div class="w-50">
+          <UTabs
+            v-model="activeMenuItem"
+            :content="false"
+            :items="menuItems"
+            color="secondary"
+            orientation="vertical"
+            size="xl"
+            variant="link"
+          />
+        </div>
 
-    <div class="flex">
-      <div class="w-50">
-        <UTabs
-          v-model="activeMenuItem"
-          :content="false"
-          :items="menuItems"
-          color="secondary"
-          orientation="vertical"
-          size="xl"
-          variant="link"
-        />
+        <div class="w-full max-h-170 overflow-y-auto"><NuxtPage /></div>
       </div>
-
-      <div class="w-full max-h-160 overflow-y-auto"><NuxtPage /></div>
-    </div>
-  </UCard>
+    </UCard>
+  </div>
 </template>

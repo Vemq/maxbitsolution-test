@@ -39,7 +39,6 @@
   <div>
     <UTable
       v-if="cinemas"
-      class="flex-1 max-h-150"
       :columns="columns"
       :data="cinemas"
       :ui="{ root: 'min-w-full', th: 'text-muted', td: 'text-base' }"

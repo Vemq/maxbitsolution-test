@@ -71,7 +71,6 @@
     </p>
     <UTable
       v-if="movies"
-      class="flex-1 max-h-150"
       :columns="columns"
       :data="movies"
       :ui="{ root: 'min-w-full', thead: 'hidden', td: 'empty:p-0 text-base' }"
