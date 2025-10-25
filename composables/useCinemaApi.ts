@@ -9,9 +9,14 @@ export const useCinemaApi = () => {
   })
 
   return {
-    login: (credentials: LoginRequest) => api<LoginResponse>('/login', { method: 'POST', body: credentials }),
-    logout: () => {
-      token.value = null
+    register: async (credentials: LoginRequest) => {
+      const response = await api<LoginResponse>('/register', { method: 'POST', body: credentials })
+      return response
+    },
+
+    login: async (credentials: LoginRequest) => {
+      const response = await api<LoginResponse>('/login', { method: 'POST', body: credentials })
+      return response
     },
 
     getMovies: () => api<Movie[]>('/movies'),
