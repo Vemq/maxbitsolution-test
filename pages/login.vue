@@ -1,7 +1,11 @@
 <script setup lang="ts">
-  import type { FormError, FormSubmitEvent } from '@nuxt/ui'
+  import type { FetchError } from 'ofetch'
+  import type { FormError } from '@nuxt/ui'
 
   definePageMeta({ title: 'Вход' })
+
+  const toast = useToast()
+  const auth = useAuth()
 
   const loginForm = reactive({
     login: '',
@@ -22,10 +26,15 @@
     return errors
   }
 
-  const toast = useToast()
-  async function onSubmit(event: FormSubmitEvent<typeof loginForm>) {
-    toast.add({ title: 'Success', description: 'Вы успешно авторизованы', color: 'success' })
-    console.log(event.data)
+  async function login() {
+    try {
+      await auth.login(loginForm.login, loginForm.password)
+      toast.add({ title: 'Вы успешно авторизованы', color: 'success' })
+      navigateTo({ path: '/tickets' })
+    } catch (error) {
+      const loginError = error as FetchError
+      toast.add({ title: 'Не удалось авторизоваться', description: loginError.data.message, color: 'error' })
+    }
   }
 </script>
 
@@ -33,7 +42,7 @@
   <div class="flex flex-col items-center gap-6">
     <h1 class="text-2xl">Вход</h1>
 
-    <UForm class="flex flex-col gap-4" :validate="validate" :state="loginForm" @submit="onSubmit">
+    <UForm class="flex flex-col gap-4" :validate="validate" :state="loginForm" @submit="login">
       <UFormField class="h-20" label="Логин" name="login">
         <UInput v-model="loginForm.login" placeholder="Введите логин" size="xl" />
       </UFormField>

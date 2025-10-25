@@ -1,9 +1,11 @@
 <script setup lang="ts">
+  import type { FetchError } from 'ofetch'
   import type { FormError } from '@nuxt/ui'
 
   definePageMeta({ title: 'Регистрация' })
 
   const toast = useToast()
+  const auth = useAuth()
 
   const registrationForm = reactive({
     login: '',
@@ -12,8 +14,7 @@
   })
 
   function validate(state: typeof registrationForm): FormError[] {
-    // eslint-disable-next-line no-useless-escape
-    const validSymbolsRegex = new RegExp('^[\p{L}\d_]+$', 'u')
+    const validSymbolsRegex = /^[\p{L}\d_]+$/u
 
     const errors = []
 
@@ -26,7 +27,7 @@
     }
 
     if (!validSymbolsRegex.test(state.password)) {
-      errors.push({ name: 'login', message: 'Пароль может содержать только буквы и цифры' })
+      errors.push({ name: 'password', message: 'Пароль может содержать только буквы и цифры' })
     }
 
     if (state.password.length < 8) {
@@ -45,7 +46,22 @@
   }
 
   async function submitRegistrationForm() {
-    toast.add({ title: 'Success', description: 'Вы успешно зарегистрировались', color: 'success' })
+    try {
+      await auth.register(registrationForm.login, registrationForm.password)
+      toast.add({
+        title: 'Успешная регистрация',
+        description: 'Вы теперь можете войти, используя свой логин и пароль',
+        color: 'success',
+      })
+      navigateTo({ path: '/login' })
+    } catch (error) {
+      const registerError = error as FetchError
+      toast.add({
+        title: 'Не удалось зарегистрироваться',
+        description: registerError.data.message,
+        color: 'error',
+      })
+    }
   }
 </script>
 
@@ -66,7 +82,7 @@
         <UInput v-model="registrationForm.passwordConfirm" placeholder="Повторите пароль" size="xl" type="password" />
       </UFormField>
 
-      <UButton class="place-self-center" type="submit" label="Войти" variant="outline" />
+      <UButton class="place-self-center" type="submit" label="Зарегистрироваться" variant="outline" />
     </UForm>
 
     <p>Если вы уже зарегистрированы, <ULink to="/login">войдите</ULink></p>
