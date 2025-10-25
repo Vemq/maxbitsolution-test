@@ -78,8 +78,8 @@
           </template>
         </UCheckboxGroup>
       </div>
-    </div>
 
-    <div class="place-self-center"><UButton label="Забронировать" variant="outline" /></div>
+      <UButton class="place-self-center" label="Забронировать" variant="outline" />
+    </div>
   </div>
 </template>
