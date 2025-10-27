@@ -3,7 +3,9 @@
 
   const route = useRoute()
   const cinemaApi = useCinemaApi()
-  const { isAuthenticated, logout } = useAuth()
+  const { isAuthorized, logout } = useAuth()
+
+  useHead({ title: () => route.meta.title as string })
 
   const { data: moviesData } = await useAsyncData('movies', () => cinemaApi.getMovies(), { default: () => [] })
   const { data: cinemasData } = await useAsyncData('cinemas', () => cinemaApi.getCinemas(), { default: () => [] })
@@ -13,33 +15,39 @@
 
   const isLogoutModalOpen = ref(false)
 
-  const menuItems = computed<TabsItem[]>(() => {
-    const items = [
+  const menuItems = computed(() => {
+    const items: TabsItem[] = [
       { label: 'Фильмы', value: '/movies' },
       { label: 'Кинотеатры', value: '/cinemas' },
-      { label: 'Мои билеты', value: '/tickets' },
-      isAuthenticated.value ? { label: 'Выход', value: 'logout' } : { label: 'Вход', value: '/login' },
     ]
+
+    if (isAuthorized.value) {
+      items.push({ label: 'Мои билеты', value: '/bookings' }, { label: 'Выход', value: 'logout' })
+    } else {
+      items.push({ label: 'Вход', value: '/login' })
+    }
 
     return items
   })
 
-  const activeMenuItem = computed({
-    get: () => route.path,
-    set: (item) => {
-      if (item === 'logout') {
-        isLogoutModalOpen.value = true
-      } else {
-        navigateTo({ path: item })
-      }
-    },
-  })
+  const activeMenuItem = computed(() => route.path)
+
+  function openMenuPage(page: string) {
+    if (page === route.path) return
+
+    if (page === 'logout') {
+      isLogoutModalOpen.value = true
+      return
+    }
+
+    navigateTo({ path: page as string })
+  }
 
   function logoutUser() {
     logout()
     isLogoutModalOpen.value = false
 
-    if (route.path === '/tickets') {
+    if (route.path === '/bookings') {
       navigateTo({ path: '/movies' })
     }
   }
@@ -53,17 +61,18 @@
         <div class="flex">
           <div class="w-50">
             <UTabs
-              v-model="activeMenuItem"
+              :model-value="activeMenuItem"
               :content="false"
               :items="menuItems"
               color="secondary"
               orientation="vertical"
               size="xl"
               variant="link"
+              @update:model-value="openMenuPage($event as string)"
             />
           </div>
 
-          <div class="w-full max-h-170 overflow-y-auto"><NuxtPage /></div>
+          <div class="w-full max-h-170"><NuxtPage /></div>
         </div>
       </UCard>
     </div>
