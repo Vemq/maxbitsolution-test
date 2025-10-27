@@ -1,40 +1,20 @@
 <script setup lang="ts">
-  import type { Cinema, Movie } from '@/types/types'
-
   definePageMeta({ title: 'Сеанс' })
 
   const route = useRoute()
+  const toast = useToast()
+  const { isAuthorized } = useAuth()
   const cinemaApi = useCinemaApi()
+  const { cinemaNameById, movieTitleById } = useCinemaData()
 
   const sessionId = Number(route.params.id)
-
   const { data: session } = useAsyncData(`session-${sessionId}`, () => cinemaApi.getSessionById(sessionId))
 
-  const movies = useState<Movie[]>('movies')
-  const cinemas = useState<Cinema[]>('cinemas')
-
   const selectedSeats = ref<string[]>([])
-
-  const cinemaNameById = computed(() =>
-    cinemas.value.reduce<Record<string, string>>((acc, cinema) => ((acc[cinema.id] = cinema.name), acc), {})
-  )
-
-  const movieTitleeById = computed(() =>
-    movies.value.reduce<Record<string, string>>((acc, movie) => ((acc[movie.id] = movie.title), acc), {})
-  )
 
   const bookedSeats = computed(
     () => new Set(session.value?.bookedSeats.map(({ rowNumber, seatNumber }) => `${rowNumber}-${seatNumber}`))
   )
-
-  function getFormattedDate(dateString: string) {
-    return new Date(dateString).toLocaleString('ru-RU', {
-      day: '2-digit',
-      month: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    })
-  }
 
   function createSeatRows(row: number, seatsPerRow: number) {
     return Array.from({ length: seatsPerRow }, (_, i) => {
@@ -43,9 +23,33 @@
         value: `${row}-${i + 1}`,
         seat: i + 1,
         disabled: isBooked,
-        ...(isBooked && { class: 'bg-error rounded-md' }),
+        title: 'Место забронировано',
+        ...(isBooked && { ui: { base: 'w-8 h-8 bg-error rounded-md' } }),
       }
     })
+  }
+
+  async function bookSeats() {
+    if (!selectedSeats.value.length) {
+      toast.add({ title: 'Выбрете места для бронирования', color: 'warning' })
+      return
+    }
+
+    if (!isAuthorized.value) {
+      toast.add({ title: 'Бронирование доступно только авторизованным пользователям', color: 'error' })
+      navigateTo({ path: '/login' })
+      return
+    }
+
+    const seats = selectedSeats.value.map((selectedSeat) => {
+      const [row, seat] = selectedSeat.split('-')
+      return { rowNumber: Number(row), seatNumber: Number(seat) }
+    })
+
+    await cinemaApi.bookSessionSeats(sessionId, seats)
+    selectedSeats.value = []
+
+    navigateTo({ path: '/bookings' })
   }
 </script>
 
@@ -54,19 +58,19 @@
     <h1 class="text-center text-2xl">Выбрать места</h1>
 
     <div class="text-sm">
-      <p><span class="text-muted">Фильм:</span> {{ movieTitleeById[session.movieId] }}</p>
+      <p><span class="text-muted">Фильм:</span> {{ movieTitleById[session.movieId] }}</p>
       <p><span class="text-muted">Кинотеатр:</span> {{ cinemaNameById[session.cinemaId] }}</p>
-      <p><span class="text-muted">Время:</span> {{ getFormattedDate(session.startTime) }}</p>
+      <p><span class="text-muted">Время:</span> {{ getFormattedDateTime(session.startTime) }}</p>
     </div>
 
-    <div class="flex flex-col gap-4 pt-6">
+    <div class="flex flex-col gap-4 py-6 max-h-130 max-w-200 overflow-auto">
       <div v-for="row in session.seats.rows" :key="row" class="flex items-center gap-4">
         <span class="text-nowrap w-10">ряд {{ row }}</span>
         <UCheckboxGroup
           v-model="selectedSeats"
           class="gap-8"
           :items="createSeatRows(row, session.seats.seatsPerRow)"
-          :ui="{ base: 'w-8 h-8', container: 'w-8 h-8', item: 'mx-1' }"
+          :ui="{ base: 'w-8 h-8', container: 'w-8 h-8' }"
           color="secondary"
           icon="-"
           orientation="horizontal"
@@ -78,8 +82,9 @@
           </template>
         </UCheckboxGroup>
       </div>
-
-      <UButton class="place-self-center" label="Забронировать" variant="outline" />
     </div>
+
+    <UButton class="place-self-center" label="Забронировать" variant="outline" @click="bookSeats()" />
+    <div></div>
   </div>
 </template>
