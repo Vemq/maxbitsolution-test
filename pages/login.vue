@@ -30,7 +30,7 @@
     try {
       await auth.login(loginForm.login, loginForm.password)
       toast.add({ title: 'Вы успешно авторизованы', color: 'success' })
-      navigateTo({ path: '/tickets' })
+      navigateTo({ path: '/bookings' })
     } catch (error) {
       const loginError = error as FetchError
       toast.add({ title: 'Не удалось авторизоваться', description: loginError.data.message, color: 'error' })

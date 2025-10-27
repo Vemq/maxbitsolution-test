@@ -4,7 +4,7 @@
   import type { TableColumn } from '@nuxt/ui'
   import type { Movie } from '@/types/types'
 
-  definePageMeta({ title: 'Фильмы' })
+  definePageMeta({ title: 'Фильмы / Главная' })
 
   const config = useRuntimeConfig()
   const UButton = resolveComponent('UButton')
@@ -34,8 +34,7 @@
     {
       accessorKey: 'lengthMinutes',
       header: '',
-      cell: ({ row }) =>
-        `${Math.floor(row.original.lengthMinutes / 60)}:${(row.original.lengthMinutes % 60).toString().padStart(2, '0')}`,
+      cell: ({ row }) => getFormattedMovieLength(row.original.lengthMinutes),
       meta: {
         class: {
           th: 'text-center w-50',
@@ -73,6 +72,7 @@
     </p>
     <UTable
       v-if="movies"
+      class="max-h-165"
       :columns="columns"
       :data="movies"
       :ui="{ root: 'min-w-full', thead: 'hidden', td: 'empty:p-0 text-base' }"

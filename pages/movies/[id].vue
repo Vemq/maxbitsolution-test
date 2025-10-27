@@ -28,11 +28,11 @@
       <div>
         <p class="mb-2 text-base">{{ movie.description }}</p>
         <p>Год: {{ movie.year }}</p>
-        <p>Продолжительность: {{ movie.lengthMinutes }}</p>
+        <p>Продолжительность: {{ getFormattedMovieLength(movie.lengthMinutes) }}</p>
         <p>Рейтинг: {{ movie.rating }}</p>
       </div>
     </div>
 
-    <SessionsList :sessions="movieSessions" mode="movie" />
+    <SessionsList class="max-h-115 overflow-y-auto" :sessions="movieSessions" mode="movie" />
   </div>
 </template>

@@ -11,6 +11,10 @@
 
   const groupedSessions = computed(() =>
     props.sessions.reduce<Record<string, Record<number, MovieSession[]>>>((acc, session) => {
+      if (new Date() > new Date(session.startTime)) {
+        return acc
+      }
+
       const startTimeDay = session.startTime.split('T')[0]
 
       const groupPropertyKey = props.mode === 'movie' ? 'cinemaId' : 'movieId'
@@ -49,7 +53,7 @@
   <div class="flex flex-col gap-4 px-4">
     <div v-for="sessionStartDay in sessionStartDays" :key="sessionStartDay">
       <span class="text-sm text-muted ml-2">
-        {{ `${sessionStartDay.slice(8, 10)}.${sessionStartDay.slice(5, 7)}` }}
+        {{ getFormattedDate(sessionStartDay) }}
       </span>
 
       <USeparator class="my-2" />
@@ -61,7 +65,7 @@
             <UButton
               v-for="session in cinemaSessions"
               :key="session.id"
-              :label="session.startTime.slice(11, 16)"
+              :label="getFormattedTime(session.startTime)"
               variant="outline"
               @click="navigateTo(`/sessions/${session.id}`)"
             />

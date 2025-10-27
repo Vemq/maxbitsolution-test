@@ -16,7 +16,7 @@
 
   const cinemas = useState<Cinema[]>('cinemas')
 
-  const cinema = computed(() => cinemas.value.find((movie) => movie.id === cinemaId))
+  const cinema = computed(() => cinemas.value.find((cinema) => cinema.id === cinemaId))
 </script>
 
 <template>
@@ -25,6 +25,6 @@
 
     <USeparator class="my-2" />
 
-    <SessionsList :sessions="cinemaSessions" mode="cinema" />
+    <SessionsList class="max-h-150 overflow-y-auto" :sessions="cinemaSessions" mode="cinema" />
   </div>
 </template>
