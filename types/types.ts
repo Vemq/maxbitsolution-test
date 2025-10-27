@@ -30,6 +30,11 @@ export interface MovieSession {
   startTime: string
 }
 
+export interface BookedSeat {
+  rowNumber: number
+  seatNumber: number
+}
+
 export interface MovieSessionDetails {
   id: number
   movieId: number
@@ -39,8 +44,15 @@ export interface MovieSessionDetails {
     rows: number
     seatsPerRow: number
   }
-  bookedSeats: {
-    rowNumber: number
-    seatNumber: number
-  }[]
+  bookedSeats: BookedSeat[]
+}
+
+export interface Booking {
+  id: string
+  userId: number
+  movieSessionId: number
+  sessionId: number
+  bookedAt: string
+  seats: BookedSeat[]
+  isPaid: boolean
 }
