@@ -2,7 +2,7 @@ export const useAuth = () => {
   const token = useCookie<string | null>('cinema-auth-token')
   const api = useCinemaApi()
 
-  const isAuthenticated = computed(() => !!token.value)
+  const isAuthorized = computed(() => !!token.value)
 
   async function login(username: string, password: string) {
     const response = await api.login({ username, password })
@@ -18,5 +18,5 @@ export const useAuth = () => {
     token.value = null
   }
 
-  return { isAuthenticated, token, login, register, logout }
+  return { isAuthorized, token, login, register, logout }
 }
