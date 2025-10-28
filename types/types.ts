@@ -51,6 +51,7 @@ export interface Booking {
   id: string
   userId: number
   movieSessionId: number
+  // два раза повторяется на бэке "Идентификатор киносеанса"
   sessionId: number
   bookedAt: string
   seats: BookedSeat[]

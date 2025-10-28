@@ -7,6 +7,8 @@
 
   useHead({ title: () => route.meta.title as string })
 
+  // загружаем сразу данные всех фильмов и кинотеатров,
+  // так как нет отдельных запросов получения конкретного фильма или кинотеатра
   const { data: moviesData } = await useAsyncData('movies', () => cinemaApi.getMovies(), { default: () => [] })
   const { data: cinemasData } = await useAsyncData('cinemas', () => cinemaApi.getCinemas(), { default: () => [] })
 

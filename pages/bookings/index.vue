@@ -24,6 +24,10 @@
     'user-bookings-and-sessions',
     async () => {
       const bookings = await cinemaApi.getUserBookings()
+
+      // загружаем данные каждого сеанаса,
+      // так как в Booking недостаточно даннныхсеанаса для отображения на странице
+      // в идеале в Booking с бэка должны возвращаться поля из MovieSession - startTime, movieId и cinemaId
       const sessions = await Promise.all(bookings.map((booking) => cinemaApi.getSessionById(booking.movieSessionId)))
       return { bookings, sessions }
     },
